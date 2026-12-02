@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node and gateway checklist | Transit Fabric</title><meta name="description" content="Step-by-step checklist for running a Transit Fabric node today on testnet 611, next steps and hosting options once you have your own ASN and IP space, bare-metal POP setup, and registered gateway readiness."><meta property="og:type" content="website"><meta property="og:site_name" content="Transit Fabric"><meta property="og:title" content="Node and gateway checklist | Transit Fabric"><meta property="og:description" content="Step-by-step checklist for running a Transit Fabric node today on testnet 611, next steps and hosting options once you have your own ASN and IP space, bare-metal POP setup, and registered gateway readiness."><meta property="og:url" content="https://transitfabric.xyz/checklist.html"><meta property="og:image" content="https://transitfabric.xyz/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Transit Fabric logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Node and gateway checklist | Transit Fabric"><meta name="twitter:description" content="Step-by-step checklist for running a Transit Fabric node today on testnet 611, next steps and hosting options once you have your own ASN and IP space, bare-metal POP setup, and registered gateway readiness."><meta name="twitter:image" content="https://transitfabric.xyz/og-card.png"><link rel="stylesheet" href="style.css?v=20261124a"><link rel="icon" type="image/png" href="logo.png"><style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.toc a{display:inline-flex;align-items:center;min-block-size:32px;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:.92rem}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.checklist-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.checklist-bar p{margin:0;font-size:.95rem}
+.checklist-bar button{min-block-size:36px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.checklist-bar button:hover,.checklist-bar button:focus-visible{border-color:var(--accent);color:var(--accent)}
+fieldset.cl{margin:16px 0 22px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+fieldset.cl legend{padding:0 6px;font-weight:700;font-size:1.02rem;color:var(--fg)}
+.cl-row{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.cl-row:last-child{border-bottom:0;padding-bottom:2px}
+.cl-row input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;min-width:20px;min-height:20px;margin:3px 0 0;accent-color:var(--accent);cursor:pointer}
+.cl-row label{display:block;flex:1 1 auto;margin:0;padding:2px 0;min-block-size:24px;font-weight:400;cursor:pointer}
+.cl-row input[type=checkbox]:checked + label strong{text-decoration:line-through;opacity:.75}
+.cl-hint{display:block;margin-top:2px;color:var(--muted);font-size:.92rem}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:12px;margin:14px 0 20px}
+.opt-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.opt-card h3{margin:0 0 6px;font-size:1.05rem}
+.opt-card p{margin:0 0 8px;font-size:.95rem}
+.opt-card ul{margin:0;padding-left:1.15rem;font-size:.93rem}
+.opt-card li{margin:4px 0}
+table caption{caption-side:top;text-align:left;font-weight:600;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--card)}
+@media (pointer:coarse){.cl-row input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px}.cl-row{padding:10px 6px}}
+</style></head><body>
+<header><a class="brand" href="index.html"><picture><source srcset="logo-hero-dark-mode.png" media="(prefers-color-scheme: dark)"><img src="logo-hero.png" alt="" width="42" height="26"></picture>Transit Fabric</a>
+<nav class="groups" aria-label="Site"><details><summary class="active">Run a node</summary><div class="menu"><a href="quickstart.html">Quick start<small>Wallet, download, node, peer</small></a><a href="index.html#node-types">Node types<small>Which one you can run</small></a><a href="migrate.html">Upgrade a node<small>Move to the current release, step by step</small></a><a href="operator-guide.html">Operator guide<small>What pays, what your host must allow</small></a><a href="checklist.html" aria-current="page">Node &amp; gateway checklist<small>Step-by-step setup, ASN and hosting options</small></a><a href="testnet-rules.html">Testnet rules<small>What testnet work may earn</small></a><a href="known-limits.html">Known limits<small>Read before reporting a bug</small></a></div></details><details><summary>Network</summary><div class="menu"><a href="https://dashboard.transitfabric.xyz/">Network dashboard<small>Live nodes, validators and routes</small></a><a href="leaderboard.html">Leaderboard<small>Founding testers by points</small></a></div></details><details><summary>Bounty</summary><div class="menu"><a href="bounty.html">Bug bounty<small>Points, tips and recognition</small></a><a href="claim.html">Claim credit<small>Register your address</small></a><a href="redteam/index.html">Red-team pack<small>Specs, threat model, simulator</small></a></div></details><details><summary>Fabric for</summary><div class="menu"><a href="for-isps.html">ISPs and carriers<small>Regional carriers and ISPs</small></a><a href="for-datacenters.html">Data centres and hosting<small>Capacity you already run</small></a><a href="for-vpn-providers.html">VPN providers<small>A measured backbone, and exits</small></a><a href="for-unused-transit.html">Unused transit<small>Committed transit you don't fill</small></a></div></details><details><summary>Learn</summary><div class="menu"><a href="fact-sheet.html">Fact sheet<small>What we are building and why it works</small></a><a href="papers.html">Papers<small>Whitepaper and short paper, EN and PL</small></a><a href="faq.html">FAQ<small>Customers, buying capacity, costs</small></a><a href="compare-nym.html">Fabric and Nym<small>How Fabric differs from a privacy mixnet</small></a></div></details><a class="top" href="https://github.com/transitfabric/releases/releases">Download</a></nav></header>
+<main>
+<h1 id="operator-checklist">Node and gateway operator checklist</h1>
+<p>A practical checklist for operators running a <strong>Transit Fabric node</strong> today, and for network operators who have (or just received) their own <strong>ASN and IP space</strong> and want concrete next steps for hosting, BGP peering, bare-metal POPs and registered gateways.</p>
+<p class="note"><strong>Honest status:</strong> Ordinary transit nodes (kernel and no-root/container) and route solvers are <strong>live today on Bittensor testnet, subnet 611</strong>. The bare-metal POP profile (<code>--bare-metal</code>) is built and staging for mainnet (target: 1 January 2027). <strong>Registered gateways</strong> are planned to run on our own infrastructure first, with external ASN operators onboarding after mainnet launch once gateway scoring activates. Target dates can move, and nothing on this page is an earnings, return or token-price claim.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#which-track">Which track fits you</a>
+  <a href="#transit-node">1. Transit node (live today)</a>
+  <a href="#after-asn">2. You just got your ASN</a>
+  <a href="#hosting-options">3. Hosting &amp; peering options</a>
+  <a href="#bare-metal-pop">4. Bare-metal POP node</a>
+  <a href="#registered-gateway">5. Registered gateway readiness</a>
+</nav>
+
+<form id="operator-checklist-form" aria-label="Interactive operator checklist">
+<div class="checklist-bar">
+  <p id="checklist-progress" aria-live="polite">Check off items as you go. Progress saves locally in your browser (nothing is sent to any server).</p>
+  <button type="reset" id="checklist-reset">Reset all checkboxes</button>
+</div>
+
+<h2 id="which-track">Which track fits you?</h2>
+<div class="tw"><table class="stack">
+  <caption>Comparison of Transit Fabric operator roles, prerequisites and current status</caption>
+  <thead>
+    <tr>
+      <th scope="col">Role</th>
+      <th scope="col">Own ASN &amp; IP space?</th>
+      <th scope="col">Public internet egress?</th>
+      <th scope="col">Typical machine</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Role"><strong>No-root / container node</strong></td>
+      <td data-label="Own ASN &amp; IP space?">No</td>
+      <td data-label="Public internet egress?">Never (overlay only)</td>
+      <td data-label="Typical machine">Any Linux process or container; public or behind NAT (100 Mb/s NAT cap)</td>
+      <td data-label="Status"><span class="badge">Live on testnet 611</span></td>
+    </tr>
+    <tr>
+      <td data-label="Role"><strong>Kernel node</strong></td>
+      <td data-label="Own ASN &amp; IP space?">No (optional)</td>
+      <td data-label="Public internet egress?">Never (overlay only)</td>
+      <td data-label="Typical machine">Dedicated Ubuntu 24.04 VM or bare metal with root and public IPv4</td>
+      <td data-label="Status"><span class="badge">Live on testnet 611</span></td>
+    </tr>
+    <tr>
+      <td data-label="Role"><strong>Bare-metal POP node</strong></td>
+      <td data-label="Own ASN &amp; IP space?">Recommended (optional)</td>
+      <td data-label="Public internet egress?">Never (overlay only)</td>
+      <td data-label="Typical machine">10G/25G bare metal, 8+ AES-NI cores, 16 GB+ RAM, upstream eBGP view or VRF</td>
+      <td data-label="Status"><span class="badge">Staging for mainnet</span></td>
+    </tr>
+    <tr>
+      <td data-label="Role"><strong>Registered gateway</strong></td>
+      <td data-label="Own ASN &amp; IP space?"><strong>Required</strong> (proven by RPKI &amp; PeeringDB)</td>
+      <td data-label="Public internet egress?"><strong>Yes</strong> — paid, voucher-authorised, allowlisted destinations or verified customer hand-off only</td>
+      <td data-label="Typical machine">Data-centre host with RPKI-valid space, PeeringDB Abuse POC, written AUP approval, and on-chain bond</td>
+      <td data-label="Status"><span class="badge">Planned (post-mainnet)</span></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Key rule before you start:</strong> A node never holds your hotkey or coldkey (Hard Invariant 5). Node keys stay on the node; bindings, capacity declarations and gateway registrations are signed off-box by the operator.</p>
+
+<h2 id="transit-node">1. Running a transit node today (testnet 611)</h2>
+<p>You do <strong>not</strong> need an ASN, colocation or BGP experience to run a transit node. Full commands are in the <a href="quickstart.html">Quick start</a> and <a href="operator-guide.html">Operator guide</a>.</p>
+
+<fieldset class="cl">
+  <legend>Step 1A: Wallet, host checks and release verification</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-wallet">
+    <label for="tn-wallet"><strong>Create a testnet-only wallet and register a UID on subnet 611.</strong><span class="cl-hint">Use <code>--network test --netuid 611</code>. Never use a mainnet coldkey or real TAO on testnet.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-host">
+    <label for="tn-host"><strong>Confirm host ports and billing rules before registering.</strong><span class="cl-hint">Public nodes need UDP for WireGuard (per-peer ports on kernel nodes, UDP 51820 on public no-root nodes), TCP 8621 inbound (capacity sink), and UDP 8620 inbound from any address (direct probes). Check metered transfer or 95th-percentile burst impact (<a href="faq.html#do-capacity-tests-raise-my-95th-percentile-bill">FAQ</a>).</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-sha">
+    <label for="tn-sha"><strong>Verify <code>SHA256SUMS</code> before running any downloaded binary or <code>install.sh</code>.</strong><span class="cl-hint">Compare <code>sha256sum SHA256SUMS</code> with the release announcement hash, then run <code>sha256sum -c --ignore-missing SHA256SUMS</code>.</span></label>
+  </div>
+</fieldset>
+
+<fieldset class="cl">
+  <legend>Step 1B: Install, bind off-box, declare capacity and peer</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-install">
+    <label for="tn-install"><strong>Install either a kernel node (Ubuntu 24.04) or a no-root / container node.</strong><span class="cl-hint">For public Docker nodes, use <code>--network host</code> or disable Docker&rsquo;s userland proxy so UDP 8620 sees real source addresses. Never run a kernel node on a shared host: the installer enables host IPv6 forwarding and installs a forward filter.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-bind">
+    <label for="tn-bind"><strong>Generate node keys on the node and sign the hotkey binding off-box.</strong><span class="cl-hint">Use the local link page or <code>bwos bind</code> from the machine holding your hotkey. Never copy your hotkey or coldkey onto the node.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-declare">
+    <label for="tn-declare"><strong>Start <code>bwos declare keepalive</code> with an honest capacity number.</strong><span class="cl-hint">Declare only headroom you are willing to carry and pass tests at. Lowering a declaration is free on the next window; raising waits for the next 24-window epoch.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="tn-peer">
+    <label for="tn-peer"><strong>Opt in to automatic peering and verify health with <code>bwos doctor --json</code>.</strong><span class="cl-hint">Set <code>"peering"</code> in a kernel node&rsquo;s <code>node.json</code>, or pass <code>--public</code> with <code>--validators</code> and <code>--node-key</code> on a public no-root/container node. Confirm every check in <code>bwos doctor --json</code> returns <code>ok</code>.</span></label>
+  </div>
+</fieldset>
+
+<h2 id="after-asn">2. You just got your ASN and IP space — what to do first</h2>
+<p>If your Regional Internet Registry (RIPE NCC, ARIN, APNIC, LACNIC or AFRINIC) or sponsoring LIR just assigned your ASN and IP block (typically an IPv6 <code>/48</code> PI block, plus optional leased or transferred IPv4), complete these registry and routing-hygiene steps <strong>before</strong> asking any host or IXP to bring up a BGP session.</p>
+
+<p class="note"><strong>IPv6-only is a valid starting point.</strong> Transit Fabric&rsquo;s overlay runs on IPv6 (<code>fc00::/8</code>), and an IPv6 <code>/48</code> is enough to announce your ASN, publish ROAs, peer over IPv6 BGP, and prove your network in public routing data. If you also want IPv4, check any leased or purchased block&rsquo;s DNSBL, BGP history and geolocation reputation before signing.</p>
+
+<fieldset class="cl">
+  <legend>Step 2A: Registry hygiene (do this before turning up BGP)</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-roa">
+    <label for="asn-roa"><strong>Create an RPKI ROA for every prefix you plan to announce.</strong><span class="cl-hint">Use your registry&rsquo;s hosted RPKI portal (e.g. RIPE RPKI Dashboard or ARIN Hosted RPKI). Set your ASN as the origin and set <code>maxLength</code> equal to the exact prefix length you will announce (for example <code>/48</code> for a <code>/48</code>). Never announce a prefix before its ROA is active and validates as <code>valid</code>.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-irr">
+    <label for="asn-irr"><strong>Publish IRR objects in your authoritative RIR database.</strong><span class="cl-hint">Create <code>route6</code> / <code>route</code> objects for every announced prefix, an <code>aut-num</code> object for your ASN, and an <code>as-set</code> (for example <code>AS64512:AS-SET</code>) listing your ASN. Use your RIR&rsquo;s own database (<code>RIPE</code>, <code>ARIN</code>, <code>APNIC</code>, <code>LACNIC</code> or <code>AFRINIC</code>) — Transit Fabric gateway rules reject third-party mirrors such as RADB.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-abuse">
+    <label for="asn-abuse"><strong>Set up a monitored abuse mailbox in your RIR record.</strong><span class="cl-hint">Ensure your <code>abuse-c</code> (RIPE) or Abuse POC (ARIN) is active and monitored. Required by carriers and mandatory for registered gateways.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-pdb">
+    <label for="asn-pdb"><strong>Register your organisation and network (<code>net</code>) record on PeeringDB.</strong><span class="cl-hint">Affiliate with your ASN at <a href="https://www.peeringdb.com/">peeringdb.com</a> using a domain email matching your RDAP record, publish your IRR <code>as-set</code>, peering policy, NOC contact and a <strong>public <code>Abuse</code> POC</strong>. Only list facilities and IXP ports (<code>netixlan</code>) once you actually have live ports there.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-rdns">
+    <label for="asn-rdns"><strong>Delegate reverse DNS and publish a geofeed (RFC 8805).</strong><span class="cl-hint">Optional for transit nodes, strongly recommended before putting servers or gateways into production so geolocation databases match your actual metro.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="asn-endpoint">
+    <label for="asn-endpoint"><strong>Plan to place your node&rsquo;s committed endpoint inside your announced prefix.</strong><span class="cl-hint">Validators never take a node&rsquo;s word for its ASN: they resolve your underlay ASN from public BGP (RIPE RIS and RouteViews) plus an RPKI-valid ROA covering the node&rsquo;s committed endpoint address.</span></label>
+  </div>
+</fieldset>
+
+<h2 id="hosting-options">3. Options for your next step: where to rent, announce and peer</h2>
+<p>Once your ASN, ROAs, IRR objects and PeeringDB record are ready, there are four practical ways to turn up servers and announce your routes. Pick the option that matches your budget, metro and whether you want transit-only nodes or full multi-router peering.</p>
+<p class="note"><strong>Provider-neutral guidance:</strong> Transit Fabric does not endorse, sponsor or rank hosting, transit or colocation vendors. Terms, BGP fees and acceptable-use policies change often — always verify directly with the provider before ordering.</p>
+
+<div class="opt-grid">
+  <section class="opt-card">
+    <h3>Option A: BYO-ASN bare-metal server</h3>
+    <p><strong>Best for:</strong> Getting your ASN and prefix live in days with a single monthly invoice and no hardware CapEx.</p>
+    <ul>
+      <li>Rent a dedicated 10G/25G server from a bare-metal provider that offers <strong>customer BGP sessions</strong> (accepting your own ASN and prefix).</li>
+      <li>Start with a default route or full table from the provider&rsquo;s router, announce your <code>/48</code> (and optional <code>/24</code>), and verify visibility in RIPEstat / RouteViews.</li>
+      <li>Find BGP-capable bare-metal hosts by metro and country via public BGP directories (such as <a href="https://bgp.services/">bgp.services</a>) and <a href="https://www.peeringdb.com/">PeeringDB</a> facility rosters.</li>
+      <li><em>Trade-off:</em> Usually one upstream ASN unless the host offers multi-upstream BGP or a local IXP port.</li>
+    </ul>
+  </section>
+
+  <section class="opt-card">
+    <h3>Option B: IXP-attached server or reseller IXP port</h3>
+    <p><strong>Best for:</strong> Peering directly with many other BGP routers and satisfying multihoming / IXP diversity without renting a full rack.</p>
+    <ul>
+      <li>Rent a bare-metal host, BGP VM or 1U slot from an operator that bundles or resells a VLAN port onto regional Internet Exchanges (route servers + bilateral peering).</li>
+      <li>Peer with IXP route servers and bilateral partners to get multiple adjacent ASNs and a real PeeringDB <code>netixlan</code> entry (worth the IXP presence + dual-upstream diversity factor on carried traffic).</li>
+      <li>Check each exchange&rsquo;s official <em>reseller / remote peering partners</em> list on the IXP&rsquo;s own website (for example in major hubs such as Warsaw, Frankfurt, Amsterdam, London, Ashburn or Los Angeles).</li>
+      <li><em>Trade-off:</em> Remote peering adds latency if the IXP is in another metro; prefer a local port in the same city as your server.</li>
+    </ul>
+  </section>
+
+  <section class="opt-card">
+    <h3>Option C: Colocation + direct transit &amp; IXP cross-connects</h3>
+    <p><strong>Best for:</strong> Full carrier control, multiple Tier-1/regional transit upstreams, 10G–100G ports, private links and running a commercial registered gateway.</p>
+    <ul>
+      <li>Rent 1U–4U colocation or a quarter/full cabinet in a carrier-neutral data centre listed on PeeringDB with rich carrier and IXP density.</li>
+      <li>Order cross-connects (with LOA/CFA) to two independent IP transit providers plus a local IXP port.</li>
+      <li>Run a dedicated edge router (FRR, BIRD or hardware router) in front of your Transit Fabric hosts so public eBGP and IXP peering stay cleanly isolated from node hosts.</li>
+      <li><em>Trade-off:</em> Highest upfront hardware, cross-connect and contract commitment; provisioning takes weeks.</li>
+    </ul>
+  </section>
+
+  <section class="opt-card">
+    <h3>Option D: Dual-homing via two hosts or private links</h3>
+    <p><strong>Best for:</strong> Building resilience across two networks/metros while keeping initial costs modest.</p>
+    <ul>
+      <li>Deploy two separate bare-metal POPs in different facilities or metros (or combine one BYO-ASN bare-metal host with one IXP-attached host).</li>
+      <li>Keep each node in its own <code>/24</code> (or distinct IPv6 prefix / facility) and run both under one hotkey fleet.</li>
+      <li>Later, link sites over cross-connects, PNIs or leased wavelengths once private-link scoring (planned) goes live.</li>
+      <li><em>Note:</em> Tunnelling a second upstream back through your first provider looks like a single upstream in public BGP data and does not add real path diversity.</li>
+    </ul>
+  </section>
+</div>
+
+<fieldset class="cl">
+  <legend>Step 3A: Questions to confirm with any host before signing</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="ask-bgp">
+    <label for="ask-bgp"><strong>Customer BGP session details:</strong><span class="cl-hint">Confirm they accept your ASN and your exact prefix(es), whether they filter by RPKI, IRR or both, whether they need a signed LOA, how fast prefix updates apply, and whether they send default-only, partial or full tables over IPv4 and IPv6.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="ask-udp">
+    <label for="ask-udp"><strong>Sustained UDP / WireGuard and port freedom:</strong><span class="cl-hint">Confirm they do not throttle sustained WireGuard UDP, do not cap single-flow throughput below your port speed, and allow inbound TCP 179 (from your upstream), TCP 8621, UDP 8620 and per-peer WireGuard UDP ports.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="ask-ddos">
+    <label for="ask-ddos"><strong>DDoS mitigation and BGP blackhole (RTBH) policy:</strong><span class="cl-hint">Ask what DDoS filtering is included, which BGP communities trigger remote blackholing, and how long they null-route an IP if an attack exceeds their threshold.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="ask-billing">
+    <label for="ask-billing"><strong>Billing model (unmetered fair-use vs. 95th percentile):</strong><span class="cl-hint">Read fair-use clauses on &ldquo;unmetered&rdquo; ports, or verify commit rate and overage cost on 95th-percentile billing. Capacity tests can use roughly half of a 95th-percentile monthly burst allowance.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="ask-aup">
+    <label for="ask-aup"><strong>Written AUP confirmation (required if you plan to run a registered gateway):</strong><span class="cl-hint">Many AUPs ban generic &ldquo;proxies&rdquo; or &ldquo;VPNs&rdquo;. Describe a registered gateway accurately — a <em>closed, paid-customer egress proxy serving only voucher-authorised traffic to per-customer allowlisted destinations (never an open proxy)</em> — and keep their written approval on file.</span></label>
+  </div>
+</fieldset>
+
+<h2 id="bare-metal-pop">4. Bare-metal POP node checklist (staging for mainnet)</h2>
+<p>A <strong>POP node</strong> is a dedicated high-capacity kernel transit node configured with <code>install.sh --bare-metal &lt;file&gt;</code>. It never egresses to the public internet; its upstream eBGP sessions announce your underlay space while keeping overlay routes (<code>fc00::/8</code>) strictly out of public BGP.</p>
+
+<fieldset class="cl">
+  <legend>Step 4A: Hardware, layout and pre-flight checks</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="bm-hw">
+    <label for="bm-hw"><strong>Dedicated Ubuntu 24.04 bare-metal server meeting reference specs.</strong><span class="cl-hint">Reference target for ~10 Gbit/s: 10G or 25G NIC, 8+ CPU cores with AES-NI, 16 GB+ RAM, NVMe storage, and root access.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="bm-layout">
+    <label for="bm-layout"><strong>Choose FRR upstream placement: <code>"view"</code> (single uplink) or <code>"vrf"</code> (dedicated transit port/VLAN).</strong><span class="cl-hint"><code>"view"</code> uses <code>router bgp &lt;asn&gt; view bwos-upstream</code> with a static host default route you configure. <code>"vrf"</code> places a separate non-default interface into VRF <code>bwos-provider</code> (table 1179). Never hand-edit <code>/etc/frr/frr.conf</code>: the installer owns it.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="bm-pw">
+    <label for="bm-pw"><strong>Store each upstream BGP MD5 password in a <code>0600</code> regular file.</strong><span class="cl-hint">Absolute path, no symlinks, printable ASCII without whitespace or FRR comment characters (<code>#</code>, <code>!</code>, <code>"</code>, <code>\</code>, <code>?</code>).</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="bm-check">
+    <label for="bm-check"><strong>Dry-run config validation before touching root or FRR.</strong><span class="cl-hint">Run <code>bash install.sh --check-config --config node.json --bare-metal bare-metal.json --bwos-node ./bwos-node</code> and confirm <code>bare_metal_ok</code> and <code>config_ok</code>.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="bm-visible">
+    <label for="bm-visible"><strong>Verify public BGP visibility and RPKI status after bringing up the session.</strong><span class="cl-hint">Confirm your prefix appears in RIPEstat and RouteViews with your ASN as origin, validates RPKI <code>valid</code>, and contains your node&rsquo;s committed endpoint address.</span></label>
+  </div>
+</fieldset>
+
+<h2 id="registered-gateway">5. Registered gateway readiness checklist (planned — post-mainnet)</h2>
+<p>A <strong>registered gateway</strong> is the only node role permitted to hand paid customer traffic between the encrypted overlay and the public internet or a customer&rsquo;s own network. Gateways remain dormant until gateway scoring activates after mainnet launch (we operate our own gateway first, then onboard external ASN operators).</p>
+
+<p class="warn"><strong>Critical host-separation rule:</strong> Do <strong>not</strong> combine upstream BGP in <code>install.sh --bare-metal</code> with <code>--gateway</code> on the same host — the installer refuses non-empty bare-metal <code>upstreams</code> on a registered-gateway host so overlay transit and gateway VRF egress stay strictly separated. Terminate external upstream/IXP BGP on a separate edge router in front of your gateway host, or run your bare-metal POP node and your registered gateway on separate servers.</p>
+
+<fieldset class="cl">
+  <legend>Step 5A: Public proof &amp; admission prerequisites (checked deterministically by validators)</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-asn">
+    <label for="gw-asn"><strong>Non-reserved public ASN and legal entity with written host AUP approval.</strong><span class="cl-hint">Reserved ASNs and overlay node ASNs are rejected at registration.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-pdb-token">
+    <label for="gw-pdb-token"><strong>Publish <code>bwos-gateway=&lt;hotkey-ss58&gt;</code> in your PeeringDB <code>net</code> record <code>notes</code>.</strong><span class="cl-hint">Must contain exactly one well-formed <code>bwos-gateway=&lt;ss58&gt;</code> token for your gateway&rsquo;s hotkey, plus a <strong>public <code>Abuse</code> POC</strong> with a monitored email on that same <code>net</code> record.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-roas">
+    <label for="gw-roas"><strong>Ensure an RPKI ROA with your ASN as origin covers every gateway address.</strong><span class="cl-hint">Every address listed in <code>egress_addrs</code> (1 to 8 public addresses) and your <code>ingress_endpoint</code> address must fall inside an agreed ROA for your ASN.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-bond">
+    <label for="gw-bond"><strong>Fund the gateway collateral bond and port-fee coldkey.</strong><span class="cl-hint">Your gateway hotkey needs the required collateral bond (<code>100 alpha</code> in the current spec) from its owning coldkey, and your <code>port_fee_coldkey</code> must hold at least the chain existential deposit.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-reg">
+    <label for="gw-reg"><strong>Sign <code>GatewayRegistration</code> off-box with your hotkey + node-key <code>consent_sig</code>.</strong><span class="cl-hint">The gateway host holds only its node key (never your hotkey). Your node signs <code>gateway-consent</code> over the registration digest, and your hotkey signs the full registration off-box. Wait through the admission dwell streak before expecting egress traffic.</span></label>
+  </div>
+</fieldset>
+
+<fieldset class="cl">
+  <legend>Step 5B: Egress safety, deny lists and optional customer hand-off</legend>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-deny">
+    <label for="gw-deny"><strong>Configure <code>/etc/bwos/gateway-deny.json</code> covering your own networks and private management space.</strong><span class="cl-hint">A customer can point an allowlisted hostname at any public IP not on your deny list; listing your own prefixes and infrastructure keeps self-targeted requests blocked.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-proxy-mode">
+    <label for="gw-proxy-mode"><strong>Choose public-egress mode vs. kernel customer hand-off.</strong><span class="cl-hint">Both kernel and no-root (<code>--gateway-egress</code>) gateways support voucher-authorised TCP egress (ports 80/443 plus approved <code>extra_ports</code>). Customer BGP and L3 hand-off (<code>handoff: true</code>) are kernel-gateway only and require dedicated non-default interfaces.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-customer">
+    <label for="gw-customer"><strong>For each BGP / cross-connect customer prefix, collect all three required proofs.</strong><span class="cl-hint">Validators list a customer prefix in <code>GatewayCustomers</code> only when all three agree: (1) the customer&rsquo;s own PeeringDB <code>net</code> <code>notes</code> contains <code>bwos-customer=&lt;your-gateway-hotkey-ss58&gt;</code>, (2) an RPKI ROA of the customer&rsquo;s ASN covers the prefix, and (3) an authoritative RIR IRR <code>route</code>/<code>route6</code> object (<code>RIPE</code>, <code>ARIN</code>, <code>APNIC</code>, <code>LACNIC</code> or <code>AFRINIC</code>; no RADB) exists for that prefix and origin.</span></label>
+  </div>
+  <div class="cl-row">
+    <input type="checkbox" id="gw-open-proxy">
+    <label for="gw-open-proxy"><strong>Never relax egress filters — open-proxy probes carry automatic strike bars.</strong><span class="cl-hint">Validators continuously probe gateways for unauthorised egress. Repeated agreed open-proxy arrivals automatically drop and bar the gateway&rsquo;s hotkey, node and ASN.</span></label>
+  </div>
+</fieldset>
+</form>
+
+<h2 id="next-reads">Related guides</h2>
+<ul>
+  <li><a href="quickstart.html">Quick start</a> — step-by-step commands to bring up a node on testnet 611 today.</li>
+  <li><a href="operator-guide.html">Operator guide</a> — what your host must allow, honest declarations and automatic peering.</li>
+  <li><a href="for-datacenters.html">Fabric for data centres and hosting</a> — overview for networks with existing racks, transit and ASNs.</li>
+  <li><a href="for-isps.html">Fabric for ISPs and regional carriers</a> — how carriers use and supply capacity on the fabric.</li>
+  <li><a href="fact-sheet.html">Fact sheet</a> — plain-English technical and commercial summary.</li>
+  <li><a href="known-limits.html">Known limits</a> — current testnet boundaries and caveats.</li>
+</ul>
+</main>
+<footer>Testnet subnet 611 only. Never use a mainnet wallet or real TAO.
+<a href="https://github.com/transitfabric/releases/releases">Releases</a> ·
+<a href="https://github.com/transitfabric/releases/issues">Issues</a> ·
+<a href="https://github.com/transitfabric/releases/security/advisories/new">Report a vulnerability</a> ·
+<a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
+<script src="nav.js?v=20261120c" defer></script>
+<script src="checklist.js?v=20261202a" defer></script>
+</body></html>
