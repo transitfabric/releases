@@ -43,6 +43,7 @@ Full rules for agents: https://transitfabric.xyz/AGENTS.md
 
 ## Optional
 
+- [Fact sheet](https://transitfabric.xyz/fact-sheet.html): plain-English summary of what Transit Fabric is, stranded transit supply, the two-layer commercial model, encrypted overlay security, early buyers, and why protocol incentives solve the cold-start problem
 - [Papers](https://transitfabric.xyz/papers.html): the whitepaper (version 1.4) and a short paper, in English and Polish
 - [Threat model, raw](https://transitfabric.xyz/redteam/threat-model.md)
 - [Scoring spec, raw](https://transitfabric.xyz/redteam/scoring.md)

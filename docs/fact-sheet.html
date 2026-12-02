@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fact sheet: what Transit Fabric is and why it works | Transit Fabric</title><meta name="description" content="A plain-English technical and commercial fact sheet on Transit Fabric: stranded IP transit supply, the two-layer reseller model, encrypted overlay security, early buyers, and why protocol incentives solve the backbone cold-start problem."><meta property="og:type" content="website"><meta property="og:site_name" content="Transit Fabric"><meta property="og:title" content="Fact sheet: what Transit Fabric is and why it works | Transit Fabric"><meta property="og:description" content="A plain-English technical and commercial fact sheet on Transit Fabric: stranded IP transit supply, the two-layer reseller model, encrypted overlay security, early buyers, and why protocol incentives solve the backbone cold-start problem."><meta property="og:url" content="https://transitfabric.xyz/fact-sheet.html"><meta property="og:image" content="https://transitfabric.xyz/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Transit Fabric logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fact sheet: what Transit Fabric is and why it works | Transit Fabric"><meta name="twitter:description" content="A plain-English technical and commercial fact sheet on Transit Fabric: stranded IP transit supply, the two-layer reseller model, encrypted overlay security, early buyers, and why protocol incentives solve the backbone cold-start problem."><meta name="twitter:image" content="https://transitfabric.xyz/og-card.png"><link rel="stylesheet" href="style.css?v=20261124a"><link rel="icon" type="image/png" href="logo.png"></head><body>
+<header><a class="brand" href="index.html"><picture><source srcset="logo-hero-dark-mode.png" media="(prefers-color-scheme: dark)"><img src="logo-hero.png" alt="" width="42" height="26"></picture>Transit Fabric</a>
+<nav class="groups" aria-label="Site"><details><summary>Run a node</summary><div class="menu"><a href="quickstart.html">Quick start<small>Wallet, download, node, peer</small></a><a href="index.html#node-types">Node types<small>Which one you can run</small></a><a href="migrate.html">Upgrade a node<small>Move to the current release, step by step</small></a><a href="operator-guide.html">Operator guide<small>What pays, what your host must allow</small></a><a href="testnet-rules.html">Testnet rules<small>What testnet work may earn</small></a><a href="known-limits.html">Known limits<small>Read before reporting a bug</small></a></div></details><details><summary>Network</summary><div class="menu"><a href="https://dashboard.transitfabric.xyz/">Network dashboard<small>Live nodes, validators and routes</small></a><a href="leaderboard.html">Leaderboard<small>Founding testers by points</small></a></div></details><details><summary>Bounty</summary><div class="menu"><a href="bounty.html">Bug bounty<small>Points, tips and recognition</small></a><a href="claim.html">Claim credit<small>Register your address</small></a><a href="redteam/index.html">Red-team pack<small>Specs, threat model, simulator</small></a></div></details><details><summary>Fabric for</summary><div class="menu"><a href="for-isps.html">ISPs and carriers<small>Regional carriers and ISPs</small></a><a href="for-datacenters.html">Data centres and hosting<small>Capacity you already run</small></a><a href="for-vpn-providers.html">VPN providers<small>A measured backbone, and exits</small></a><a href="for-unused-transit.html">Unused transit<small>Committed transit you don't fill</small></a></div></details><details><summary class="active">Learn</summary><div class="menu"><a href="fact-sheet.html" aria-current="page">Fact sheet<small>What we are building and why it works</small></a><a href="papers.html">Papers<small>Whitepaper and short paper, EN and PL</small></a><a href="faq.html">FAQ<small>Customers, buying capacity, costs</small></a><a href="compare-nym.html">Fabric and Nym<small>How Fabric differs from a privacy mixnet</small></a></div></details><a class="top" href="https://github.com/transitfabric/releases/releases">Download</a></nav></header>
+<main>
+<h1 id="fact-sheet">Fact sheet: what Transit Fabric is and why it works</h1>
+<p><strong>The short version:</strong> Transit Fabric is an on-demand, data-centre-level encrypted overlay backbone. It pools unused committed IP transit and routes that existing companies already pay for, measures real performance continuously, and lets independent route solvers compete to route traffic across it. Protocol incentives bootstrap global infrastructure that the commercial layer does not have to own, and commercial resellers sell that capacity to network buyers under ordinary business contracts.</p>
+<p class="note"><strong>Status:</strong> Live today on Bittensor testnet (subnet 611) for nodes, peering, capacity measurement, scoring and route solving. Mainnet is targeted for 1 January 2027, with registered gateways and paid commercial capacity following shortly after launch. Target dates can move, and nothing on this page is an earnings, return or token-price claim.</p>
+
+<h2 id="at-a-glance">At a glance</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th scope="col">Question</th><th scope="col">Fact</th></tr></thead>
+<tbody>
+<tr><td data-label="Question"><strong>What is it?</strong></td><td data-label="Fact">A data-centre-level overlay network speaking real eBGP over WireGuard (<code>fc00::/8</code>), coordinated as a Bittensor subnet.</td></tr>
+<tr><td data-label="Question"><strong>Where does the bandwidth come from?</strong></td><td data-label="Fact">Existing companies, colos, hosting providers and ISPs monetising idle headroom inside committed 95th-percentile transit contracts they already pay for.</td></tr>
+<tr><td data-label="Question"><strong>Who sells to customers?</strong></td><td data-label="Fact">Separate commercial resellers (carriers, brokers, VPNs, or BandwidthOS as the first reference reseller) with normal B2B contracts, billing and support. Customers never touch crypto or wallets.</td></tr>
+<tr><td data-label="Question"><strong>Who buys it first?</strong></td><td data-label="Fact">Small and mid-size VPN providers, regional and emerging-market ISPs, and decentralised GPU / AI-inference clouds facing high transit or proxy bills.</td></tr>
+<tr><td data-label="Question"><strong>Why don't buyers have to trust node operators?</strong></td><td data-label="Fact">Modern traffic is encrypted end-to-end (TLS, WireGuard, IPsec), the fabric itself encrypts every hop with WireGuard, and transit nodes can never egress to the public internet.</td></tr>
+<tr><td data-label="Question"><strong>Why use a Bittensor subnet at all?</strong></td><td data-label="Fact">It solves the two-sided cold-start problem: emissions pay to build out measured transit capacity, gateways and competitive routing before customer volume reaches scale.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="stranded-capacity">1. The supply is already paid for and sitting idle</h2>
+<p>Commercial IP transit is rarely sold strictly by the byte. Most data centres, hosting companies, regional ISPs and enterprises buy committed ports billed on the <strong>95th percentile</strong>: they commit to enough capacity to survive busy hours and failover, and leave large amounts of paid headroom unused for the rest of the month.</p>
+<p>Today, that unused capacity has almost no practical way to be monetised. A hosting company in Warsaw or Chicago cannot easily sell 3 Gbps of off-peak headroom to a GPU cloud in Dallas or a VPN operator in Singapore. Transit Fabric turns that stranded headroom into an addressable, continuously measured pool:</p>
+<ul>
+<li>An operator runs a kernel node (Linux WireGuard + FRR) or an unprivileged no-root node on capacity they already have.</li>
+<li>They declare only the headroom they are willing to carry, and can lower their declaration at any time for the next window.</li>
+<li>Because the marginal cost of unused commit headroom is near zero below the operator's own busy hour, the resulting backbone can be structurally cheaper than building dedicated leased-line capacity from scratch.</li>
+</ul>
+
+<h2 id="cold-start">2. Why a centralised reseller hits a wall — and how incentives break it</h2>
+<p>A fair question from anyone in telecom is: <em>"Couldn't a normal centralised company just put gateways in major data centres, buy cross-connects, and resell empty capacity?"</em></p>
+<p>In principle, yes — and in practice, that runs straight into the classic two-sided cold-start (push/pull) problem:</p>
+<ul>
+<li><strong>Buyers won't sign</strong> until you already have multi-region footprint, proven path diversity, working gateways, and live throughput metrics.</li>
+<li><strong>Suppliers won't commit hardware and ports</strong> until you already have paying traffic.</li>
+<li>A centralised startup trying to bridge both sides has to raise heavy upfront CapEx, negotiate bilateral agreements across dozens of jurisdictions, and burn cash on empty PoPs before customer #1 arrives.</li>
+</ul>
+<p>Transit Fabric uses Bittensor TAO incentives to fund the supply side directly: independent operators get paid for <strong>verified, measured transit capacity</strong> (Mechanism 0), while independent <strong>route solvers</strong> compete to produce the best-performing route tables over that topology (Mechanism 1). The protocol builds out gateways, PoPs and live measured routes as shared infrastructure that the commercial layer does not have to own or finance upfront.</p>
+
+<h2 id="two-layers">3. Two separate layers: nobody buys transit from "a crypto startup"</h2>
+<p>Another fair skepticism from outside crypto is: <em>"Why would a serious business trust a crypto project with its network traffic?"</em></p>
+<p>They don't have to — because <strong>supply coordination and customer sales are two completely separate layers</strong>:</p>
+<ul>
+<li><strong>Layer 1 — The open protocol (Transit Fabric):</strong> Coordinates operators, measures latency, loss and real throughput continuously, enforces deterministic scoring across independent validators, and compiles the overlay route table every window.</li>
+<li><strong>Layer 2 — Commercial resellers:</strong> Legitimate, registered businesses (transit brokers, regional carriers, VPN operators, or BandwidthOS as the first reference reseller) manage customer onboarding, fiat invoicing, contracts, compliance, cross-connects and customer support.</li>
+</ul>
+<p>When a commercial reseller buys capacity on a lane between two registered gateways, the underlying settlement happens automatically through the subnet's on-chain rate card and uniform-price auction (see the <a href="faq.html#how-do-customers-buy-capacity">FAQ</a>). The end customer just gets a BGP session, a private cross-connect, or an API — billed in ordinary currency from a normal vendor.</p>
+
+<h2 id="trust-model">4. You already don't trust internet transit providers — encryption does the work</h2>
+<p>In telecom, nobody trusts every intermediate carrier with unencrypted data. Every packet crossing the public internet today already hops across a chain of independent ASNs, exchanges and transit carriers that the sender never vetted and has no contract with.</p>
+<p>Security comes from cryptography and strict architectural boundaries, not from assuming every intermediate router is friendly:</p>
+<ul>
+<li><strong>End-to-end encryption:</strong> Customer application traffic is already encrypted (TLS, WireGuard, IPsec) before it ever reaches a gateway.</li>
+<li><strong>Encrypted overlay hops:</strong> Every link inside Transit Fabric runs over WireGuard on a private <code>fc00::/8</code> address space derived from each node's cryptographic key.</li>
+<li><strong>Transit nodes never exit to the public internet:</strong> Hard Invariant 4 enforces at the forward filter that ordinary transit nodes only forward overlay-to-overlay. They never see or initiate public-internet egress, and never carry abuse exposure.</li>
+<li><strong>Gateways are bounded and accountable:</strong> Traffic only enters or leaves the fabric at <strong>registered gateways</strong> operated by data-centre networks with their own proven ASN, a PeeringDB abuse contact, and an on-chain bond — handing off either over a private cross-connect to a customer's own proven address space, or strictly to voucher-authorised destinations on that customer's allowlist.</li>
+</ul>
+
+<h2 id="buyers-and-sales">5. Who buys it first — and how B2B transit is actually sold</h2>
+<p>Ordinary consumers do not buy IP transit, ingress/egress capacity, or BGP routes. Transit Fabric is not chasing consumer marketing or social-media ads.</p>
+<p>Global commercial transit spend is controlled by a remarkably concentrated audience: tens of thousands of CTOs, network architects, VP Infras and NetOps teams worldwide. You reach them through direct engineering relationships, carrier/broker channels, peering communities (PeeringDB, RIPE, NANOG, IXP forums), and verifiable benchmark data — not billboards.</p>
+<p>Early commercial demand naturally clusters where legacy transit pricing and lack of private backbones hurt most:</p>
+<ul>
+<li><strong>Small and mid-size VPN providers:</strong> Need low-cost, multi-region backbone diversity and reliable measured backhaul without hyperscaler CapEx (see <a href="for-vpn-providers.html">Fabric for VPN providers</a>).</li>
+<li><strong>Regional and emerging-market ISPs:</strong> Face expensive long-haul international transit to reach major content hubs and exchanges (see <a href="for-isps.html">Fabric for ISPs and carriers</a>).</li>
+<li><strong>Decentralised GPU and AI-inference clouds:</strong> Pay punishing egress, inter-cluster transfer and proxy bills, yet cannot justify building private global fiber like Google or Microsoft.</li>
+<li><strong>Mid-size clouds, CDNs, gaming and SD-WAN networks:</strong> Want performance-routed, diverse paths that route around BGP congestion and subsea cuts.</li>
+</ul>
+<p>A single network operator can also sit on both sides of the market: selling idle off-peak commit headroom in regions where it has excess capacity while buying diverse paths in regions where it does not.</p>
+
+<h2 id="why-it-performs">6. Why routes improve over legacy BGP — and why operators cannot game it</h2>
+<p>Legacy internet routing (BGP-4, designed in 1994) selects paths by static commercial policy and AS-path hop count, blind to live latency, jitter, packet loss or congestion. Hyperscalers like Google (B4) and Cloudflare (Argo) solved this privately by separating centralized route computation from packet forwarding.</p>
+<p>Transit Fabric opens that same architecture across independent networks:</p>
+<ul>
+<li><strong>Continuous live measurement:</strong> Independent validators run cryptographic latency, loss and throughput tests across nodes on unpredictable schedules.</li>
+<li><strong>Competing route solvers (Mechanism 1):</strong> Anyone can run a solver that reads the live topology snapshot and competes to compute better, lower-latency, loss-aware routes.</li>
+<li><strong>Miners cannot choose their own traffic:</strong> Transit credit is awarded strictly on production routes assigned by the winning route table or on unpredictable shared probe schedules — never on self-generated traffic loops.</li>
+<li><strong>Deterministic, auditable scoring:</strong> Given the same on-chain committed inputs, every honest validator computes byte-identical weights. Any operator or buyer can independently verify the network's numbers with a read-only <a href="redteam/shadow-validator.html">shadow validator</a>.</li>
+</ul>
+
+<h2 id="honest-status">7. Honest status: what is built today vs. what comes next</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th scope="col">Component</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td data-label="Component"><strong>Overlay transport &amp; nodes</strong></td><td data-label="Status">Live on testnet 611 (kernel WireGuard + FRR nodes, unprivileged no-root &amp; container nodes, real eBGP over WireGuard).</td></tr>
+<tr><td data-label="Component"><strong>Measurement, deterministic scoring &amp; route solvers</strong></td><td data-label="Status">Live on testnet 611 (Scoring V2 live across multiple validators producing byte-identical weights; competing solvers grading live).</td></tr>
+<tr><td data-label="Component"><strong>Open security &amp; red-team tooling</strong></td><td data-label="Status">Published specs, threat model, adversarial incentive simulator, and shadow validator available in the <a href="redteam/index.html">red-team pack</a>.</td></tr>
+<tr><td data-label="Component"><strong>Registered gateways &amp; bare-metal POPs</strong></td><td data-label="Status">In build for mainnet (target: 1 January 2027); first gateways operated internally before opening to external ASN operators.</td></tr>
+<tr><td data-label="Component"><strong>Commercial reseller &amp; paid lane auctions</strong></td><td data-label="Status">Planned shortly after mainnet launch once gateways carry live paid customer traffic.</td></tr>
+</tbody>
+</table></div>
+
+<p>Want to inspect the protocol directly or challenge the design? Read the <a href="papers.html">whitepaper</a>, check the <a href="known-limits.html">known limits</a>, browse the <a href="faq.html">FAQ</a>, or review the <a href="redteam/index.html">red-team pack</a>.</p>
+</main>
+<footer>Testnet subnet 611 only. Never use a mainnet wallet or real TAO.
+<a href="https://github.com/transitfabric/releases/releases">Releases</a> ·
+<a href="https://github.com/transitfabric/releases/issues">Issues</a> ·
+<a href="https://github.com/transitfabric/releases/security/advisories/new">Report a vulnerability</a> ·
+<a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
+<script src="nav.js?v=20261120c" defer></script>
+</body></html>
