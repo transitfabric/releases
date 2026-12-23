@@ -69,7 +69,7 @@ Check these with your host or ISP before you register a UID. This page doesn't r
 ## 6. Peer
 
 - A new node needs a peer.
-- Until automatic peering ships, open a **Peering request** Issue. Our public node takes up to 16 testers' nodes, picked up within 5 minutes.
+- Automatic peering is on, but validators don't send public reach checks yet, so no pairs are drawn. Until a later release adds them, opt in and also open a **Peering request** Issue. Our public node takes up to 16 testers' nodes, picked up within 5 minutes.
 - Peering with other testers' new nodes earns the open-peer points.
 
 ## 7. Report, don't exploit
