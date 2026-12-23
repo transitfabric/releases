@@ -62,7 +62,7 @@ python3 -m http.server 8000 --bind localhost</code></pre>
 <li>On chain: <code>bwos-validator chain-status --network test --netuid 611</code> shows your <code>inline_nodes</code> and the validators' weights for your UID.</li>
 <li><code>btcli subnets metagraph --netuid 611 --network test</code> shows incentive.</li>
 </ul>
-<p>First weights come one to two windows after you are up, peered and linked. A window is about 72 minutes. Expect about 220 Mb/s per flow on cloud VMs.</p>
+<p>Your first weight waits for a capacity test. Tests are drawn at random, with about a 23% chance per window, so a first test takes about 4 windows on average and sometimes 10 or more. A node&rsquo;s first test can be a discovery test, which earns no credit; then the next one counts. The weight shows on chain about one window after the window of the test that counts. Expect several hours to a day after you are up, peered and linked. A window is about 72 minutes. Expect about 220 Mb/s per flow on cloud VMs.</p>
 <h2>Problems</h2>
 <p>Open an <a href="https://github.com/transitfabric/releases/issues">Issue</a>. Use the Bug report form: give the version (<code>bwos-node --version</code>), your path, the output of <code>bwos doctor --json</code> and the <code>issue-body.md</code> that <code>bwos report</code> writes. It removes keys and addresses. For security findings, or ways to earn more than you carry, use <a href="https://github.com/transitfabric/releases/security/advisories/new">Report a vulnerability</a>. Never send a private key, seed phrase or wallet file.</p>
 </main>
