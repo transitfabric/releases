@@ -130,6 +130,14 @@ one pruned when someone else registers.
 <li>Outages we cause (validators, a bad release) are void windows and
 cost you nothing.</li>
 </ul></li>
+<li><strong>Watch your peer link too.</strong> If probes over it lose
+more than 5% of packets, that window's pay is cut, and it earns nothing
+when both directions fail, even though your node is up.
+<ul>
+<li>The dashboard's verified capacity can stay the same in such a window.
+Your UID's transit weight in the stats API
+(<code>/v0/earnings?uid=&lt;UID&gt;</code>) shows whether it paid.</li>
+</ul></li>
 <li><strong>Upgrade quickly.</strong> A release that needs a restart
 counts as full uptime for the window it's announced in and the next
 one.</li>

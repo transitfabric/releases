@@ -60,6 +60,8 @@ Check these with your host or ISP before you register a UID. This page doesn't r
 
 - **Uptime is yours to keep.** A missed window earns nothing for that window. On mainnet, a UID earning nothing is the first one pruned when someone else registers.
   - Outages we cause (validators, a bad release) are void windows and cost you nothing.
+- **Watch your peer link too.** If probes over it lose more than 5% of packets, that window's pay is cut, and it earns nothing when both directions fail, even though your node is up.
+  - The dashboard's verified capacity can stay the same in such a window. Your UID's transit weight in the stats API (`/v0/earnings?uid=<UID>`) shows whether it paid.
 - **Upgrade quickly.** A release that needs a restart counts as full uptime for the window it's announced in and the next one.
 - **Run `bwos doctor`.** It names what's wrong and how to fix it.
   - `bwos doctor --json` is the form an agent should read.
