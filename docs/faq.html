@@ -125,10 +125,12 @@ rules set out the conditions. Mainnet is planned for 1 January 2027.</p>
 <h2 id="do-capacity-tests-raise-my-95th-percentile-bill">Do capacity
 tests raise my 95th percentile bill?</h2>
 <ul>
-<li><strong>How often and how long.</strong> Validators test each node
-about every 3 hours, on a schedule nobody can predict
-(<code>CAP_TEST_PERIOD</code>, 900 blocks). That is about 240 tests a
-month. Each lasts 10 seconds today; a longer 60-second test is
+<li><strong>How often and how long.</strong> A node is drawn for
+testing about every 5 hours, on a schedule nobody can predict: a 1 in 900
+chance per block (<code>CAP_TEST_PERIOD</code>), in the first 235 of a
+window's 360 blocks (<code>CAP_PLAN_BLOCKS</code>), at most once a window.
+That is about 140 draws a month. Each validator runs its own test in a
+draw. A test lasts 10 seconds today; a longer 60-second test is
 planned.</li>
 <li><strong>What a test adds to a sample.</strong> A test at your
 declared rate <code>R</code> lifts one 5-minute sample by about

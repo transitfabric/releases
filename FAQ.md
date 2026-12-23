@@ -58,11 +58,11 @@ Each UID is an operator. One UID can run a fleet of up to 128 counted nodes. Joi
 
 ## Is this live?
 
-It's on Bittensor testnet (subnet 611). Under the [testnet rules](https://transitfabric.xyz/testnet-rules.html), testnet work earns credit toward a discretionary reward of mainnet alpha, if mainnet launches; the rules set out the conditions. Mainnet comes later.
+It's on Bittensor testnet (subnet 611). Under the [testnet rules](https://transitfabric.xyz/testnet-rules.html), testnet work earns credit toward a discretionary reward of mainnet alpha, if mainnet launches; the rules set out the conditions. Mainnet is planned for 1 January 2027.
 
 ## Do capacity tests raise my 95th percentile bill?
 
-- **How often and how long.** Validators test each node about every 3 hours, on a schedule nobody can predict (`CAP_TEST_PERIOD`, 900 blocks). That is about 240 tests a month. Each lasts 10 seconds today; a longer 60-second test is planned.
+- **How often and how long.** A node is drawn for testing about every 5 hours, on a schedule nobody can predict: a 1 in 900 chance per block (`CAP_TEST_PERIOD`), in the first 235 of a window's 360 blocks (`CAP_PLAN_BLOCKS`), at most once a window. That is about 140 draws a month. Each validator runs its own test in a draw. A test lasts 10 seconds today; a longer 60-second test is planned.
 - **What a test adds to a sample.** A test at your declared rate `R` lifts one 5-minute sample by about `R/30` for a 10-second test, or `R/5` for a 60-second test. It lifts two samples if it straddles a boundary.
 - **Against your burst allowance.** The 95th percentile discards the month's top 432 samples. The tests take up roughly half of that allowance. On their own they don't set your bill. If you already burst a lot, they can push your 95th percentile up a little, by up to about `R/5` once tests run for 60 seconds.
 - **Declare what you're willing to have tested.** The test runs at what you declare.
